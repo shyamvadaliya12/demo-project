@@ -1,4 +1,4 @@
-export default function Footer() {
+export default function Footer({ onNavigate }) {
   return (
     <footer className="bg-slate-900 text-slate-200">
       <div className="max-w-7xl mx-auto px-6 py-16">
@@ -16,19 +16,19 @@ export default function Footer() {
             <h4 className="text-white font-semibold mb-4">Quick Links</h4>
             <ul className="space-y-2 text-sm">
               <li>
-                <a href="#" className="text-slate-400 hover:text-white transition-colors">
-                  About Us
-                </a>
-              </li>
-              <li>
-                <a href="#" className="text-slate-400 hover:text-white transition-colors">
+                <button onClick={() => onNavigate('shop')} className="text-slate-400 hover:text-white transition-colors">
                   Shop
-                </a>
+                </button>
               </li>
               <li>
-                <a href="#" className="text-slate-400 hover:text-white transition-colors">
+                <button onClick={() => onNavigate('about')} className="text-slate-400 hover:text-white transition-colors">
+                  About Us
+                </button>
+              </li>
+              <li>
+                <button onClick={() => onNavigate('contact')} className="text-slate-400 hover:text-white transition-colors">
                   Contact
-                </a>
+                </button>
               </li>
             </ul>
           </div>
@@ -38,9 +38,9 @@ export default function Footer() {
             <h4 className="text-white font-semibold mb-4">Need Help</h4>
             <ul className="space-y-2 text-sm">
               <li>
-                <a href="#" className="text-slate-400 hover:text-white transition-colors">
+                <button onClick={() => onNavigate('contact')} className="text-slate-400 hover:text-white transition-colors">
                   Contact Us
-                </a>
+                </button>
               </li>
               <li>
                 <a href="#" className="text-slate-400 hover:text-white transition-colors">
@@ -59,7 +59,7 @@ export default function Footer() {
           <div>
             <h4 className="text-white font-semibold mb-4">Contact Info</h4>
             <ul className="space-y-2 text-sm text-slate-400">
-              <li>📍 123 Something St, Some City, 10</li>
+              <li>📍 6847 Strelng Rd, Dania, Florida, US</li>
               <li>
                 <a href="mailto:info@magnet.com" className="hover:text-white transition-colors">
                   info@magnet.com

@@ -1,30 +1,39 @@
-export default function Header() {
+export default function Header({ onNavigate, currentPage }) {
+  const navLinks = [
+    { id: 'home', label: 'Home' },
+    { id: 'shop', label: 'Shop' },
+    { id: 'about', label: 'About Us' },
+    { id: 'contact', label: 'Contact Us' },
+    { id: 'faq', label: 'FAQs' }
+  ]
+
   return (
     <header className="bg-white border-b border-slate-200 sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-6 py-4">
         <div className="flex justify-between items-center">
           {/* Logo */}
-          <h1 className="text-2xl font-bold text-slate-900">
+          <button
+            onClick={() => onNavigate('home')}
+            className="text-2xl font-bold text-slate-900 hover:text-slate-700 transition-colors"
+          >
             Magnet
-          </h1>
+          </button>
 
           {/* Navigation */}
           <nav className="hidden md:flex gap-8">
-            <a href="#" className="text-slate-700 hover:text-slate-900 font-medium transition-colors">
-              Home
-            </a>
-            <a href="#" className="text-slate-700 hover:text-slate-900 font-medium transition-colors">
-              Shop
-            </a>
-            <a href="#" className="text-slate-700 hover:text-slate-900 font-medium transition-colors">
-              About Us
-            </a>
-            <a href="#" className="text-slate-700 hover:text-slate-900 font-medium transition-colors">
-              Contact Us
-            </a>
-            <a href="#" className="text-slate-700 hover:text-slate-900 font-medium transition-colors">
-              FAQs
-            </a>
+            {navLinks.map(link => (
+              <button
+                key={link.id}
+                onClick={() => onNavigate(link.id)}
+                className={`font-medium transition-colors ${
+                  currentPage === link.id
+                    ? 'text-slate-900 border-b-2 border-slate-900'
+                    : 'text-slate-700 hover:text-slate-900'
+                }`}
+              >
+                {link.label}
+              </button>
+            ))}
           </nav>
 
           {/* Icons */}

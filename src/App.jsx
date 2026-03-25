@@ -1,9 +1,13 @@
+import { useState } from 'react'
 import Header from './components/Header'
 import Hero from './components/Hero'
 import ProductSection from './components/ProductSection'
 import Footer from './components/Footer'
+import ContactUs from './pages/ContactUs'
 
 export default function App() {
+  const [currentPage, setCurrentPage] = useState('home')
+
   const productCategories = [
     {
       id: 1,
@@ -39,16 +43,29 @@ export default function App() {
     }
   ]
 
+  const handleNavigate = (page) => {
+    setCurrentPage(page)
+    window.scrollTo(0, 0)
+  }
+
   return (
     <div className="bg-white min-h-screen">
-      <Header />
-      <Hero />
-      <main>
-        {productCategories.map(category => (
-          <ProductSection key={category.id} {...category} />
-        ))}
-      </main>
-      <Footer />
+      <Header onNavigate={handleNavigate} currentPage={currentPage} />
+
+      {currentPage === 'home' ? (
+        <>
+          <Hero />
+          <main>
+            {productCategories.map(category => (
+              <ProductSection key={category.id} {...category} />
+            ))}
+          </main>
+        </>
+      ) : currentPage === 'contact' ? (
+        <ContactUs />
+      ) : null}
+
+      <Footer onNavigate={handleNavigate} />
     </div>
   )
 }
