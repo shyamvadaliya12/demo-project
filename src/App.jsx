@@ -1,129 +1,54 @@
-import { useState, useEffect } from 'react'
 import Header from './components/Header'
-import AddHabitForm from './components/AddHabitForm'
-import HabitList from './components/HabitList'
-import FilterBar from './components/FilterBar'
-import EmptyState from './components/EmptyState'
+import Hero from './components/Hero'
+import ProductSection from './components/ProductSection'
+import Footer from './components/Footer'
 
 export default function App() {
-  const [habits, setHabits] = useState([])
-  const [filter, setFilter] = useState('all') // all, completed, incomplete
-  const [searchTerm, setSearchTerm] = useState('')
-  const [darkMode, setDarkMode] = useState(false)
-
-  // Load habits from localStorage on mount
-  useEffect(() => {
-    const savedHabits = localStorage.getItem('habits')
-    if (savedHabits) {
-      try {
-        setHabits(JSON.parse(savedHabits))
-      } catch (e) {
-        console.error('Failed to load habits:', e)
-      }
+  const productCategories = [
+    {
+      id: 1,
+      title: 'Cleansing Essentials',
+      count: '20 Products',
+      description: 'Cleansing is an essential part of any skincare routine. Our collection of gentle yet effective cleansers will help keep skin clean, hydrated, and balanced, while maintaining your skin\'s natural moisture barrier to ensure you stay hydrated throughout the day and night.',
+      image: 'https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=600&h=400&fit=crop',
+      imagePosition: 'left'
+    },
+    {
+      id: 2,
+      title: 'Skin Hydration',
+      count: '9 Products',
+      description: 'Hydration is one of the most important steps in any skincare routine. Our hydration products are specially formulated to provide deep moisture, leaving skin soft, supple, and glowing. Hydration will help maintain skin\'s elasticity and improve overall skin health.',
+      image: 'https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=600&h=400&fit=crop',
+      imagePosition: 'right'
+    },
+    {
+      id: 3,
+      title: 'Anti Aging',
+      count: '5 Products',
+      description: 'While using a skincare is key to fine lines and wrinkles to keep your skin youthful and smooth, anti-aging products are also important. Our anti-aging line includes serums, moisturizers and more to help reduce the appearance of fine lines and wrinkles.',
+      image: 'https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=600&h=400&fit=crop',
+      imagePosition: 'left'
+    },
+    {
+      id: 4,
+      title: 'Skin Exfoliator',
+      count: '7 Products',
+      description: 'Skin skin literally slabs dead skin cells to reveal fresh, glowing skin underneath. Thankfully, you don\'t have to get a professional facial or treatment to get the exfoliating benefits. Exfoliating can help promote clearer skin.',
+      image: 'https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=600&h=400&fit=crop',
+      imagePosition: 'right'
     }
-
-    // Check for saved dark mode preference
-    const savedDarkMode = localStorage.getItem('darkMode')
-    if (savedDarkMode) {
-      setDarkMode(JSON.parse(savedDarkMode))
-    }
-  }, [])
-
-  // Save habits to localStorage whenever they change
-  useEffect(() => {
-    localStorage.setItem('habits', JSON.stringify(habits))
-  }, [habits])
-
-  // Save dark mode preference
-  useEffect(() => {
-    localStorage.setItem('darkMode', JSON.stringify(darkMode))
-  }, [darkMode])
-
-  const addHabit = (habitName, frequency) => {
-    const newHabit = {
-      id: Date.now(),
-      name: habitName,
-      frequency,
-      completedDays: 0,
-      targetDays: frequency === 'daily' ? 7 : 4,
-      createdAt: new Date().toISOString(),
-      completionDates: []
-    }
-    setHabits([...habits, newHabit])
-  }
-
-  const deleteHabit = (id) => {
-    setHabits(habits.filter(habit => habit.id !== id))
-  }
-
-  const toggleCompletion = (id) => {
-    setHabits(habits.map(habit => {
-      if (habit.id === id) {
-        const today = new Date().toDateString()
-        const isCompletedToday = habit.completionDates.includes(today)
-        
-        return {
-          ...habit,
-          completionDates: isCompletedToday
-            ? habit.completionDates.filter(date => date !== today)
-            : [...habit.completionDates, today],
-          completedDays: isCompletedToday
-            ? habit.completedDays - 1
-            : habit.completedDays + 1
-        }
-      }
-      return habit
-    }))
-  }
-
-  const getFilteredHabits = () => {
-    let filtered = habits.filter(habit => {
-      const matchesSearch = habit.name.toLowerCase().includes(searchTerm.toLowerCase())
-      
-      if (filter === 'completed') {
-        const today = new Date().toDateString()
-        return matchesSearch && habit.completionDates.includes(today)
-      }
-      
-      if (filter === 'incomplete') {
-        const today = new Date().toDateString()
-        return matchesSearch && !habit.completionDates.includes(today)
-      }
-      
-      return matchesSearch
-    })
-    return filtered
-  }
-
-  const filteredHabits = getFilteredHabits()
+  ]
 
   return (
-    <div className={darkMode ? 'dark bg-slate-900 min-h-screen' : 'bg-slate-50 min-h-screen'}>
-      <Header darkMode={darkMode} setDarkMode={setDarkMode} />
-      
-      <main className="max-w-5xl mx-auto px-4 py-8">
-        <AddHabitForm onAddHabit={addHabit} darkMode={darkMode} />
-        
-        {habits.length > 0 ? (
-          <>
-            <FilterBar 
-              filter={filter} 
-              setFilter={setFilter}
-              searchTerm={searchTerm}
-              setSearchTerm={setSearchTerm}
-              darkMode={darkMode}
-            />
-            <HabitList 
-              habits={filteredHabits}
-              onDeleteHabit={deleteHabit}
-              onToggleCompletion={toggleCompletion}
-              darkMode={darkMode}
-            />
-          </>
-        ) : (
-          <EmptyState darkMode={darkMode} />
-        )}
+    <div className="bg-white min-h-screen">
+      <Header />
+      <Hero />
+      <main>
+        {productCategories.map(category => (
+          <ProductSection key={category.id} {...category} />
+        ))}
       </main>
+      <Footer />
     </div>
   )
 }
